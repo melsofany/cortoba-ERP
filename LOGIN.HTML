@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - قريبة للتوريدات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .sap-container {
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* الجانب الأيسر - معلومات النظام */
+        .sap-system-info {
+            flex: 1;
+            background: linear-gradient(135deg, #0a2748 0%, #1a3d6c 100%);
+            color: white;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .sap-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .sap-logo i {
+            font-size: 36px;
+            color: #00b7ff;
+            margin-left: 15px;
+        }
+
+        .sap-logo h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .system-name {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #cce6ff;
+        }
+
+        .system-version {
+            font-size: 14px;
+            color: #99ccff;
+            margin-bottom: 30px;
+        }
+
+        .system-features {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .system-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .system-features li i {
+            margin-left: 10px;
+            color: #00b7ff;
+        }
+
+        /* الجانب الأيمن - نموذج تسجيل الدخول */
+        .sap-login-form {
+            flex: 1;
+            padding: 50px 40px;
+            background-color: #fff;
+        }
+
+        .login-header {
+            margin-bottom: 30px;
+        }
+
+        .login-header h2 {
+            color: #0a2748;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .input-with-icon input {
+            width: 100%;
+            padding: 15px 50px 15px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 15px;
+            transition: all 0.3s;
+            background-color: #f9f9f9;
+        }
+
+        .input-with-icon input:focus {
+            outline: none;
+            border-color: #0a2748;
+            background-color: #fff;
+            box-shadow: 0 0 0 2px rgba(10, 39, 72, 0.1);
+        }
+
+        .options-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+
+        .remember-me input {
+            margin-left: 8px;
+        }
+
+        .forgot-password {
+            color: #0a2748;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            background-color: #0a2748;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .login-button:hover {
+            background-color: #1a3d6c;
+        }
+
+        .login-button:active {
+            transform: translateY(1px);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .divider::before, .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: #eee;
+        }
+
+        .divider span {
+            padding: 0 15px;
+        }
+
+        .alternative-login {
+            text-align: center;
+        }
+
+        .alt-login-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .alt-login-button i {
+            margin-left: 8px;
+            font-size: 18px;
+        }
+
+        .alt-login-button:hover {
+            background-color: #e9e9e9;
+        }
+
+        .footer-links {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+        }
+
+        .footer-links a {
+            color: #0a2748;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* رسائل التنبيه */
+        .alert {
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert-error {
+            background-color: #fde8e8;
+            color: #c53030;
+            border: 1px solid #fbd2d2;
+        }
+
+        .alert-success {
+            background-color: #e6fffa;
+            color: #234e52;
+            border: 1px solid #b2f5ea;
+        }
+
+        /* التجاوب مع الأجهزة المختلفة */
+        @media (max-width: 768px) {
+            .sap-container {
+                flex-direction: column;
+            }
+            
+            .sap-system-info, .sap-login-form {
+                padding: 30px 25px;
+            }
+        }
+
+        /* تأثيرات إضافية */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+        
+        .empty-content {
+            text-align: center;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <!-- التحقق مما إذا كان المستخدم مسجل الدخول بالفعل -->
+    <script>
+        window.addEventListener('load', function() {
+            const isLoggedIn = localStorage.getItem('loggedIn');
+            const username = localStorage.getItem('username');
+            
+            if (isLoggedIn === 'true' && username) {
+                setTimeout(() => {
+                    window.location.href = "SIDEBARE AND DASHBOARD.HTML";
+                }, 500);
+            }
+        });
+    </script>
+
+    <div class="sap-container">
+        <!-- الجانب الأيسر - معلومات النظام -->
+        <div class="sap-system-info">
+            <div class="sap-logo">
+                <i class="fas fa-chart-line"></i>
+                <h1>قريبة للتوريدات</h1>
+            </div>
+            
+            <div class="system-name">نظام إدارة التوريدات المتكامل</div>
+            <div class="system-version">الإصدار 2.0 - 2024</div>
+            
+            <ul class="system-features">
+                <li><i class="fas fa-check-circle"></i> إدارة المبيعات والمشتريات</li>
+                <li><i class="fas fa-check-circle"></i> نظام محاسبة متكامل</li>
+                <li><i class="fas fa-check-circle"></i> إدارة المخزون والمواد</li>
+                <li><i class="fas fa-check-circle"></i> تقارير وتحليلات متقدمة</li>
+                <li><i class="fas fa-check-circle"></i> دعم متعدد المستخدمين</li>
+            </ul>
+            
+            <div class="footer-links" style="margin-top: auto; color: #cce6ff;">
+                <a href="#" style="color: #cce6ff;">سياسة الخصوصية</a> | 
+                <a href="#" style="color: #cce6ff;">الشروط والأحكام</a>
+            </div>
+        </div>
+        
+        <!-- الجانب الأيمن - نموذج تسجيل الدخول -->
+        <div class="sap-login-form">
+            <div class="login-header">
+                <h2>تسجيل الدخول</h2>
+                <p>الرجاء إدخال بيانات الاعتماد الخاصة بك للوصول إلى النظام.</p>
+            </div>
+            
+            <div id="alertMessage" class="alert alert-error">
+                <i class="fas fa-exclamation-circle"></i> اسم المستخدم أو كلمة المرور غير صحيحة. حاول مرة أخرى.
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">اسم المستخدم</label>
+                    <div class="input-with-icon">
+                        <input type="text" id="username" placeholder="أدخل اسم المستخدم" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <div class="input-with-icon">
+                        <input type="password" id="password" placeholder="أدخل كلمة المرور" required>
+                        <i class="fas fa-lock"></i>
+                    </div>
+                </div>
+                
+                <div class="options-row">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">تذكر بياناتي</label>
+                    </div>
+                    <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                </div>
+                
+                <button type="submit" class="login-button">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+            </form>
+            
+            <div class="divider">
+                <span>أو الدخول باستخدام</span>
+            </div>
+            
+            <div class="alternative-login">
+                <a href="#" class="alt-login-button">
+                    <i class="fas fa-id-card"></i> الدخول بالبطاقة الذكية
+                </a>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#">الدعم الفني</a> | 
+                <a href="#">اتصل بنا</a>
+                <br>
+                <p style="margin-top: 10px;">© 2024 قريبة للتوريدات. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // التحقق من نموذج تسجيل الدخول
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const alertMessage = document.getElementById('alertMessage');
+            const rememberMe = document.getElementById('remember').checked;
+            
+            // بيانات الاعتماد الصحيحة (لأغراض العرض فقط)
+            const validUsername = "admin";
+            const validPassword = "Admin@2023";
+            
+            // إخفاء رسالة التنبيه أولاً
+            alertMessage.style.display = 'none';
+            
+            // التحقق من بيانات الاعتماد
+            if (username === validUsername && password === validPassword) {
+                // تسجيل الدخول الناجح
+                alertMessage.className = 'alert alert-success';
+                alertMessage.innerHTML = '<i class="fas fa-check-circle"></i> تسجيل الدخول ناجح! يتم توجيهك إلى لوحة التحكم...';
+                alertMessage.style.display = 'block';
+                
+                // حفظ حالة تسجيل الدخول في localStorage
+                localStorage.setItem('loggedIn', 'true');
+                localStorage.setItem('username', username);
+                
+                // محاكاة الانتقال إلى لوحة التحكم
+                setTimeout(() => {
+                    alertMessage.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التوجيه إلى لوحة التحكم...';
+                    // الانتقال إلى لوحة التحكم
+                    window.location.href = "SIDEBARE AND DASHBOARD.HTML";
+                }, 1500);
+            } else {
+                // فشل تسجيل الدخول
+                alertMessage.className = 'alert alert-error';
+                alertMessage.innerHTML = '<i class="fas fa-exclamation-circle"></i> اسم المستخدم أو كلمة المرور غير صحيحة. حاول مرة أخرى.';
+                alertMessage.style.display = 'block';
+                
+                // اهتزاز الحقول عند الخطأ
+                document.getElementById('username').style.borderColor = '#c53030';
+                document.getElementById('password').style.borderColor = '#c53030';
+                
+                setTimeout(() => {
+                    document.getElementById('username').style.borderColor = '#ddd';
+                    document.getElementById('password').style.borderColor = '#ddd';
+                }, 2000);
+            }
+        });
+        
+        // إضافة تأثير عند التركيز على الحقول
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.querySelector('i').style.color = '#0a2748';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.querySelector('i').style.color = '#999';
+            });
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // الحقول فارغة - المستخدم يدخل بياناته
+        });
+    </script>
+</body>
+</html>

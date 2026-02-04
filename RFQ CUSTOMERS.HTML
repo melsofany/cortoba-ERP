@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قرطبة للتوريدات - طلبات التسعير</title>
+    <!-- التحقق من تسجيل الدخول -->
+    <script>
+        window.addEventListener('load', function() {
+            const isLoggedIn = localStorage.getItem('loggedIn');
+            const username = localStorage.getItem('username');
+            if (!isLoggedIn || isLoggedIn !== 'true' || !username) {
+                window.location.href = "LOGIN.HTML";
+            }
+        });
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2a5298;
+            --secondary-color: #1e3c72;
+            --accent-color: #4dabf7;
+            --light-bg: #f8fafc;
+            --sidebar-bg: #1a2b4d;
+            --text-primary: #333;
+            --text-secondary: #666;
+            --white: #ffffff;
+            --border-color: #e2e8f0;
+            --success: #42e695;
+            --warning: #ff8e53;
+            --danger: #ff6b6b;
+            --info: #4facfe;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* الشريط الجانبي */
+        .sidebar {
+            width: 260px;
+            background: var(--sidebar-bg);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            right: 0;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .logo-section {
+            padding: 25px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .logo-section h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .logo-section .tagline {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 300;
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 20px 0;
+        }
+
+        .nav-section {
+            margin-bottom: 25px;
+        }
+
+        .nav-section h3 {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 0 20px 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-bottom: 2px;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-right: 3px solid var(--accent-color);
+        }
+
+        .nav-links i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            flex: 1;
+            margin-right: 260px;
+            min-height: 100vh;
+        }
+
+        /* شريط الرأس العلوي */
+        .top-bar {
+            background: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .top-bar-title h2 {
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+
+        .top-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 8px 35px 8px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            width: 250px;
+            font-size: 14px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .language-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .language-switch:hover {
+            background: var(--light-bg);
+        }
+
+        .language-switch span {
+            font-size: 14px;
+        }
+
+        .notifications {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .user-role {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* المحتوى الرئيسي */
+        .content-wrapper {
+            padding: 25px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            color: var(--primary-color);
+            font-size: 24px;
+        }
+
+        .stats-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .stats-card .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stats-card .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* بطاقات الإجراءات */
+        .actions-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .main-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #2ecc71;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #ff6b6b;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #ff4757;
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--light-bg);
+        }
+
+        /* جدول طلبات التسعير */
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-header h3 {
+            color: var(--primary-color);
+            font-size: 16px;
+        }
+
+        .table-search {
+            position: relative;
+        }
+
+        .table-search input {
+            padding: 8px 35px 8px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            width: 250px;
+            font-size: 14px;
+        }
+
+        .table-search i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .pricing-table th {
+            background: var(--light-bg);
+            padding: 15px;
+            text-align: right;
+            color: var(--text-primary);
+            font-weight: 600;
+            border-bottom: 2px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        .pricing-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: right;
+            font-size: 14px;
+        }
+
+        .pricing-table tr:hover {
+            background-color: #fafafa;
+        }
+
+        .pricing-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* حالات الطلبات */
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .status-draft {
+            background: rgba(148, 163, 184, 0.1);
+            color: #64748b;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .status-pending {
+            background: rgba(255, 142, 83, 0.1);
+            color: var(--warning);
+            border: 1px solid rgba(255, 142, 83, 0.2);
+        }
+
+        .status-quoted {
+            background: rgba(66, 230, 149, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(66, 230, 149, 0.2);
+        }
+
+        .status-rejected {
+            background: rgba(255, 107, 107, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(255, 107, 107, 0.2);
+        }
+
+        .status-high {
+            background: rgba(255, 107, 107, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(255, 107, 107, 0.2);
+        }
+
+        .status-medium {
+            background: rgba(255, 142, 83, 0.1);
+            color: var(--warning);
+            border: 1px solid rgba(255, 142, 83, 0.2);
+        }
+
+        .status-low {
+            background: rgba(66, 230, 149, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(66, 230, 149, 0.2);
+        }
+
+        /* أزرار الإجراءات في الجدول */
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+            justify-content: flex-end;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            font-size: 13px;
+            background: var(--light-bg);
+            color: var(--text-secondary);
+        }
+
+        .action-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* المودال */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            border-radius: 8px;
+            overflow: hidden;
+            animation: modalSlide 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-body {
+            padding: 20px;
+            max-height: calc(90vh - 130px);
+            overflow-y: auto;
+        }
+
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* تصميم نموذج طلب التسعير */
+        .form-section {
+            margin-bottom: 25px;
+        }
+
+        .form-section-title {
+            font-size: 16px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-bg);
+            font-weight: 600;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .form-group label.required::after {
+            content: ' *';
+            color: var(--danger);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(42, 82, 152, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-help {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        /* جدول البنود */
+        .items-section {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .items-table th {
+            background: #f1f5f9;
+            padding: 12px;
+            text-align: right;
+            color: var(--text-primary);
+            font-weight: 600;
+            border-bottom: 2px solid var(--border-color);
+            font-size: 13px;
+        }
+
+        .items-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: right;
+        }
+
+        .items-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .items-table input,
+        .items-table select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .items-table input:focus,
+        .items-table select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* قسم المواصفات */
+        .specifications-section {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        .needs-quote {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .needs-quote label {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .needs-quote-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"] {
+            margin: 0;
+        }
+
+        /* البنود المضافة */
+        .added-items {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px dashed var(--border-color);
+            margin: 15px 0;
+            min-height: 100px;
+        }
+
+        .added-items.empty {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* إشعارات */
+        .notification-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 6px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 9999;
+            animation: slideIn 0.3s ease;
+            border-right: 4px solid;
+            max-width: 400px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .notification-toast.success {
+            border-right-color: var(--success);
+        }
+
+        .notification-toast.error {
+            border-right-color: var(--danger);
+        }
+
+        .notification-toast.warning {
+            border-right-color: var(--warning);
+        }
+
+        .notification-toast.info {
+            border-right-color: var(--info);
+        }
+
+        .notification-toast i {
+            font-size: 20px;
+        }
+
+        .notification-toast.success i {
+            color: var(--success);
+        }
+
+        .notification-toast.error i {
+            color: var(--danger);
+        }
+
+        .notification-toast.warning i {
+            color: var(--warning);
+        }
+
+        .notification-toast.info i {
+            color: var(--info);
+        }
+
+        /* التجاوب */
+        @media (max-width: 1200px) {
+            .sidebar {
+                width: 240px;
+            }
+            
+            .main-content {
+                margin-right: 240px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-right: 0;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 20px;
+                color: var(--primary-color);
+                cursor: pointer;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content-wrapper {
+                padding: 15px;
+            }
+            
+            .top-bar {
+                padding: 12px 15px;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .search-box input {
+                width: 200px;
+            }
+            
+            .actions-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .main-actions {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+            
+            .btn {
+                flex: 1;
+                min-width: 120px;
+                justify-content: center;
+            }
+            
+            .modal-content {
+                width: 95%;
+            }
+            
+            .table-search input {
+                width: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .top-bar-actions {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+            
+            .search-box input {
+                width: 150px;
+            }
+            
+            .table-search input {
+                width: 150px;
+            }
+            
+            .pricing-table {
+                font-size: 12px;
+            }
+            
+            .pricing-table th,
+            .pricing-table td {
+                padding: 10px 8px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 3px;
+            }
+            
+            .action-btn {
+                width: 28px;
+                height: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الشريط الجانبي -->
+    <div class="sidebar">
+        <div class="logo-section">
+            <h1>قرطبة للتوريدات</h1>
+            <div class="tagline">Enterprise</div>
+        </div>
+        
+        <nav class="nav-menu">
+            <div class="nav-section">
+                <h3>لوحة التحكم</h3>
+                <ul class="nav-links">
+                    <li><a href="SIDEBARE AND DASHBOARD.HTML"><i class="fas fa-tachometer-alt"></i> لوحة التحكم</a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <h3>المبيعات</h3>
+                <ul class="nav-links">
+                    <li><a href="RFQ CUSTOMERS.HTML" class="active"><i class="fas fa-file-invoice-dollar"></i> طلبات التسعير</a></li>
+                    <li><a href="QOUTATION.HTML"><i class="fas fa-money-bill-wave"></i> عروض الأسعار</a></li>
+                    <li><a href="#"><i class="fas fa-shopping-cart"></i> أوامر البيع</a></li>
+                    <li><a href="#"><i class="fas fa-receipt"></i> فواتير المبيعات</a></li>
+                    <li><a href="#"><i class="fas fa-truck"></i> إذون التسليم</a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <h3>المشتريات</h3>
+                <ul class="nav-links">
+                    <li><a href="supplier-pricing-requests.HTML"><i class="fas fa-search-dollar"></i> طلبات تسعير الموردين</a></li>
+                    <li><a href="supplier-quotations.HTML"><i class="fas fa-file-contract"></i> عروض أسعار الموردين</a></li>
+                    <li><a href="#"><i class="fas fa-shopping-bag"></i> أوامر الشراء</a></li>
+                    <li><a href="#"><i class="fas fa-file-invoice"></i> فواتير المشتريات</a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <h3>المحاسبة</h3>
+                <ul class="nav-links">
+                    <li><a href="#"><i class="fas fa-calculator"></i> المحاسبة</a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <h3>التقارير</h3>
+                <ul class="nav-links">
+                    <li><a href="#"><i class="fas fa-chart-bar"></i> التقارير</a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <ul class="nav-links">
+                    <li><a href="#"><i class="fas fa-database"></i> البيانات الأساسية</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> الإعدادات</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> دليل الاستخدام</a></li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="main-content">
+        <!-- شريط الرأس العلوي -->
+        <div class="top-bar">
+            <div class="top-bar-title">
+                <h2>طلبات التسعير من العملاء</h2>
+            </div>
+            
+            <div class="top-bar-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="بحث...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                <div class="language-switch">
+                    <span>EN</span>
+                    <i class="fas fa-globe"></i>
+                </div>
+                
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                
+                <div class="user-profile" onclick="logout()" style="cursor:pointer;" title="تسجيل الخروج">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">مستخدم</div>
+                        <div class="user-role">مسؤول النظام</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <div class="content-wrapper">
+            <!-- رأس الصفحة -->
+            <div class="page-header">
+                <h1>طلبات التسعير من العملاء</h1>
+                <div class="stats-card">
+                    <div class="stat-value" id="totalRequests">1</div>
+                    <div class="stat-label">إجمالي الطلبات</div>
+                </div>
+            </div>
+
+            <!-- شريط الإجراءات -->
+            <div class="actions-bar">
+                <div class="main-actions">
+                    <button class="btn btn-primary" onclick="openNewRequestModal()">
+                        <i class="fas fa-plus-circle"></i>طلب تسعير جديد
+                    </button>
+                </div>
+                
+                <div class="table-search">
+                    <input type="text" id="searchRequests" placeholder="بحث: رقم، تاريخ، مرجع، موظف، صنف، كود، part" onkeyup="advancedSearch()">
+                    <i class="fas fa-search"></i>
+                    <div class="form-help" style="font-size: 11px; color: #666; margin-top: 5px;">
+                        مثال: "رقم:RFQ-2026 تاريخ:28/01 صنف:صمام"
+                    </div>
+                </div>
+            </div>
+
+            <!-- جدول طلبات التسعير -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>طلبات التسعير</h3>
+                </div>
+                
+                <table class="pricing-table">
+                    <thead>
+                        <tr>
+                            <th>رقم الطلب</th>
+                            <th>العميل</th>
+                            <th>تاريخ الطلب</th>
+                            <th>تاريخ التسليم</th>
+                            <th>الكمية</th>
+                            <th>الأولوية</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pricingRequestsTableBody">
+                        <!-- سيتم ملؤها ديناميكياً -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال طلب تسعير جديد -->
+    <div id="newRequestModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> طلب تسعير جديد</h3>
+                <button class="close-modal" onclick="closeNewRequestModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <!-- بيانات الطلب -->
+                <div class="form-section">
+                    <div class="form-section-title">بيانات الطلب</div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">رقم الطلب</label>
+                            <input type="text" id="requestNumber" readonly style="font-weight: bold;" placeholder="يُولّد تلقائياً">
+                            <div class="form-help">يجب أن يكون رقماً فريداً غير مكرر</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="required">تاريخ الطلب</label>
+                            <input type="date" id="requestDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الأولوية</label>
+                            <select id="priorityLevel">
+                                <option value="medium">متوسطة</option>
+                                <option value="high">عالي</option>
+                                <option value="low">منخفض</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">العميل</label>
+                            <select id="customerSelect" required>
+                                <option value="">اختر العميل</option>
+                                <option value="EDC">EDC</option>
+                                <option value="ABC">شركة ABC</option>
+                                <option value="XYZ">مؤسسة XYZ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>تاريخ التسليم المطلوب</label>
+                            <input type="date" id="deliveryDate">
+                        </div>
+                        <div class="form-group">
+                            <label>مرجع العميل</label>
+                            <input type="text" id="customerReference" placeholder="رقم مرجعي من العميل">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>الحالة</label>
+                            <select id="requestStatusInput">
+                                <option value="draft" selected>مسودة</option>
+                                <option value="pending">قيد التسعير</option>
+                                <option value="quoted">تم التسعير</option>
+                                <option value="cancelled">ملغى</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>الموظف المسؤول</label>
+                            <select id="employeeSelect">
+                                <option value="">اختر الموظف</option>
+                                <option value="1">أحمد محمد</option>
+                                <option value="2">سارة عبدالله</option>
+                                <option value="3">خالد علي</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label>ملاحظات</label>
+                            <textarea id="requestNotes" placeholder="ملاحظات إضافية..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- البنود المطلوبة -->
+                <div class="form-section">
+                    <div class="form-section-title">البنود المطلوبة</div>
+                    
+                    <div class="items-section">
+                        <table class="items-table">
+                            <thead>
+                                <tr>
+                                    <th>اسم الصنف</th>
+                                    <th>كود العميل</th>
+                                    <th>Part No</th>
+                                    <th>الكمية</th>
+                                    <th>الوحدة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="itemsTableBody">
+                                <tr>
+                                    <td><input type="text" class="item-name" placeholder="أدخل اسم الصنف" required></td>
+                                    <td><input type="text" class="customer-code" placeholder="اختياري"></td>
+                                    <td><input type="text" class="part-no" placeholder="اختياري"></td>
+                                    <td><input type="number" class="item-quantity" value="1" min="1"></td>
+                                    <td>
+                                        <select class="item-unit">
+                                            <option value="piece">قطعة</option>
+                                            <option value="set">طقم</option>
+                                            <option value="box">علبة</option>
+                                            <option value="meter">متر</option>
+                                            <option value="kg">كجم</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <button class="action-btn delete" onclick="removeItemRow(this)">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <button class="btn btn-outline" onclick="addItemRow()" style="margin-top: 10px;">
+                            <i class="fas fa-plus"></i>إضافة
+                        </button>
+                    </div>
+                    
+                    <!-- البنود المضافة -->
+                    <div class="added-items empty" id="addedItemsContainer">
+                        لم يتم إضافة بنود بعد
+                    </div>
+                </div>
+
+                <!-- المواصفات -->
+                <div class="form-section">
+                    <div class="form-section-title">المواصفات</div>
+                    
+                    <div class="specifications-section">
+                        <div class="form-group">
+                            <label>المواصفات الفنية</label>
+                            <textarea id="technicalSpecs" placeholder="يحتاج طلب تسعير؟"></textarea>
+                        </div>
+                        
+                        <div class="needs-quote">
+                            <label>يحتاج طلب تسعير؟</label>
+                            <div class="needs-quote-options">
+                                <div class="radio-option">
+                                    <input type="radio" id="needsQuoteYes" name="needsQuote" value="yes">
+                                    <label for="needsQuoteYes">نعم</label>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" onclick="addSpecification()" style="padding: 8px 15px;">
+                                إضافة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeNewRequestModal()">إلغاء</button>
+                <button class="btn btn-success" onclick="saveRequest()">حفظ</button>
+                <button class="btn btn-danger" onclick="closeNewRequestModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعارات -->
+    <div id="notificationToast" class="notification-toast" style="display: none;">
+        <i class="fas fa-check-circle"></i>
+        <div id="notificationMessage"></div>
+    </div>
+
+    <script>
+        const STORAGE_RFQ = 'erp_rfq_requests';
+        let pricingRequestsData = [];
+
+        // بيانات العملاء والموظفين - يُدخلها المستخدم أو تُستورد لاحقاً
+        const customers = [
+            { id: 'EDC', name: 'EDC' },
+            { id: 'ABC', name: 'شركة ABC' },
+            { id: 'XYZ', name: 'مؤسسة XYZ' }
+        ];
+        const employees = [
+            { id: '1', name: 'أحمد محمد' },
+            { id: '2', name: 'سارة عبدالله' },
+            { id: '3', name: 'خالد علي' }
+        ];
+
+        let lastRequestNumber = 1;
+
+        function loadFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_RFQ);
+                if (saved) pricingRequestsData = JSON.parse(saved);
+            } catch (e) { pricingRequestsData = []; }
+        }
+        function saveToStorage() {
+            localStorage.setItem(STORAGE_RFQ, JSON.stringify(pricingRequestsData));
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFromStorage();
+            loadPricingRequestsTable();
+            updateTotalRequests();
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('requestDate').value = today;
+            generateNewRequestNumber();
+            const username = localStorage.getItem('username');
+            if (username) {
+                document.getElementById('userName').textContent = username;
+                document.getElementById('userAvatar').textContent = username.charAt(0).toUpperCase();
+            }
+        });
+
+        // توليد رقم طلب جديد
+        function generateNewRequestNumber() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = (now.getMonth() + 1).toString().padStart(2, '0');
+            
+            // العثور على آخر رقم مستخدم
+            let maxNumber = 0;
+            pricingRequestsData.forEach(request => {
+                if (request.id.startsWith('RFQ-')) {
+                    const parts = request.id.split('-');
+                    if (parts.length === 3) {
+                        const num = parseInt(parts[2]);
+                        if (!isNaN(num) && num > maxNumber) {
+                            maxNumber = num;
+                        }
+                    }
+                }
+            });
+            
+            lastRequestNumber = maxNumber + 1;
+            const newNumber = lastRequestNumber.toString().padStart(4, '0');
+            document.getElementById('requestNumber').value = `RFQ-${year}${month}-${newNumber}`;
+        }
+
+        // تحميل جدول طلبات التسعير
+        function loadPricingRequestsTable() {
+            const tableBody = document.getElementById('pricingRequestsTableBody');
+            tableBody.innerHTML = '';
+            
+            pricingRequestsData.forEach(request => {
+                const row = document.createElement('tr');
+                
+                let statusBadge = '';
+                let statusText = '';
+                
+                switch(request.status) {
+                    case 'draft':
+                        statusBadge = 'status-draft';
+                        statusText = 'مسودة';
+                        break;
+                    case 'pending':
+                        statusBadge = 'status-pending';
+                        statusText = 'قيد التسعير';
+                        break;
+                    case 'quoted':
+                        statusBadge = 'status-quoted';
+                        statusText = 'تم التسعير';
+                        break;
+                    case 'cancelled':
+                        statusBadge = 'status-rejected';
+                        statusText = 'ملغى';
+                        break;
+                }
+                
+                let priorityBadge = '';
+                let priorityText = '';
+                
+                switch(request.priority) {
+                    case 'high':
+                        priorityBadge = 'status-high';
+                        priorityText = 'عالي';
+                        break;
+                    case 'medium':
+                        priorityBadge = 'status-medium';
+                        priorityText = 'متوسط';
+                        break;
+                    case 'low':
+                        priorityBadge = 'status-low';
+                        priorityText = 'منخفض';
+                        break;
+                }
+                
+                row.innerHTML = `
+                    <td><strong>${request.id}</strong></td>
+                    <td>${request.client}</td>
+                    <td>${request.requestDate}</td>
+                    <td>${request.deliveryDate}</td>
+                    <td>${request.quantity}</td>
+                    <td><span class="status-badge ${priorityBadge}">${priorityText}</span></td>
+                    <td><span class="status-badge ${statusBadge}">${statusText}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn" onclick="editRequest('${request.id}')" title="تعديل">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn" onclick="deleteRequest('${request.id}')" title="حذف">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button class="action-btn" onclick="viewRequest('${request.id}')" title="عرض">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // تحديث إجمالي الطلبات
+        function updateTotalRequests() {
+            document.getElementById('totalRequests').textContent = pricingRequestsData.length;
+        }
+
+        // فتح مودال طلب جديد
+        function openNewRequestModal() {
+            document.getElementById('newRequestModal').classList.add('active');
+            generateNewRequestNumber();
+            resetForm();
+        }
+
+        // إغلاق مودال طلب جديد
+        function closeNewRequestModal() {
+            document.getElementById('newRequestModal').classList.remove('active');
+        }
+
+        // إضافة صف جديد للبنود
+        function addItemRow() {
+            const tableBody = document.getElementById('itemsTableBody');
+            const newRow = document.createElement('tr');
+            
+            newRow.innerHTML = `
+                <td><input type="text" class="item-name" placeholder="أدخل اسم الصنف" required></td>
+                <td><input type="text" class="customer-code" placeholder="اختياري"></td>
+                <td><input type="text" class="part-no" placeholder="اختياري"></td>
+                <td><input type="number" class="item-quantity" value="1" min="1"></td>
+                <td>
+                    <select class="item-unit">
+                        <option value="piece">قطعة</option>
+                        <option value="set">طقم</option>
+                        <option value="box">علبة</option>
+                        <option value="meter">متر</option>
+                        <option value="kg">كجم</option>
+                    </select>
+                </td>
+                <td>
+                    <button class="action-btn delete" onclick="removeItemRow(this)">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            `;
+            
+            tableBody.appendChild(newRow);
+        }
+
+        // إزالة صف البنود
+        function removeItemRow(button) {
+            const row = button.closest('tr');
+            if (document.querySelectorAll('#itemsTableBody tr').length > 1) {
+                row.remove();
+            } else {
+                // إذا كان هذا هو الصف الوحيد، نقوم بإعادة تعيينه بدلاً من حذفه
+                row.querySelector('.item-name').value = '';
+                row.querySelector('.customer-code').value = '';
+                row.querySelector('.part-no').value = '';
+                row.querySelector('.item-quantity').value = '1';
+                row.querySelector('.item-unit').value = 'piece';
+            }
+        }
+
+        // إضافة مواصفات
+        function addSpecification() {
+            const specs = document.getElementById('technicalSpecs').value;
+            if (specs.trim()) {
+                showNotification('تم إضافة المواصفات بنجاح', 'success');
+            } else {
+                showNotification('الرجاء إدخال المواصفات الفنية', 'warning');
+            }
+        }
+
+        // حفظ الطلب (محدث لحفظ الحقول الجديدة)
+        function saveRequest() {
+            const requestNumber = document.getElementById('requestNumber').value;
+            const requestDate = document.getElementById('requestDate').value;
+            const priorityLevel = document.getElementById('priorityLevel').value;
+            const customerSelect = document.getElementById('customerSelect');
+            const deliveryDate = document.getElementById('deliveryDate').value;
+            const customerReference = document.getElementById('customerReference').value;
+            const requestStatus = document.getElementById('requestStatusInput').value;
+            const employeeSelect = document.getElementById('employeeSelect');
+            const requestNotes = document.getElementById('requestNotes').value;
+            
+            // التحقق من الحقول الإلزامية
+            if (!customerSelect.value) {
+                showNotification('الرجاء اختيار العميل', 'error');
+                return;
+            }
+            
+            // جمع البنود
+            const items = [];
+            let totalQuantity = 0;
+            
+            document.querySelectorAll('#itemsTableBody tr').forEach(row => {
+                const itemName = row.querySelector('.item-name').value;
+                const customerCode = row.querySelector('.customer-code').value;
+                const partNo = row.querySelector('.part-no').value;
+                const quantity = parseInt(row.querySelector('.item-quantity').value) || 0;
+                const unit = row.querySelector('.item-unit').value;
+                
+                if (itemName.trim()) {
+                    items.push({
+                        name: itemName,
+                        customerCode: customerCode,
+                        partNo: partNo,
+                        quantity: quantity,
+                        unit: unit
+                    });
+                    totalQuantity += quantity;
+                }
+            });
+            
+            if (items.length === 0) {
+                showNotification('الرجاء إدخال اسم الصنف في بند واحد على الأقل', 'error');
+                return;
+            }
+            
+            // الحصول على اسم العميل
+            const customerName = customerSelect.options[customerSelect.selectedIndex].text;
+            
+            // الحصول على اسم الموظف
+            const employeeName = employeeSelect.value ? employeeSelect.options[employeeSelect.selectedIndex].text : '';
+            
+            // تنسيق التاريخ
+            const formattedDate = formatDate(requestDate);
+            
+            // إنشاء طلب جديد مع الحقول الجديدة
+            const newRequest = {
+                id: requestNumber,
+                client: customerName,
+                requestDate: formattedDate,
+                deliveryDate: deliveryDate ? formatDate(deliveryDate) : '-',
+                quantity: totalQuantity.toString(),
+                priority: priorityLevel,
+                status: requestStatus,
+                notes: requestNotes,
+                customerReference: customerReference,
+                employee: employeeName,
+                items: items
+            };
+            
+            pricingRequestsData.unshift(newRequest);
+            saveToStorage();
+            loadPricingRequestsTable();
+            updateTotalRequests();
+            closeNewRequestModal();
+            showNotification(`تم حفظ طلب التسعير ${requestNumber} بنجاح`, 'success');
+        }
+
+        // تنسيق التاريخ
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            const day = date.getDate().toString().padStart(2, '0');
+            const month = (date.getMonth() + 1).toString().padStart(2, '0');
+            const year = date.getFullYear();
+            return `${day}/${month}/${year}`;
+        }
+
+        // إعادة تعيين النموذج
+        function resetForm() {
+            document.getElementById('requestDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('priorityLevel').value = 'medium';
+            document.getElementById('customerSelect').value = '';
+            document.getElementById('deliveryDate').value = '';
+            document.getElementById('customerReference').value = '';
+            document.getElementById('requestStatusInput').value = 'draft';
+            document.getElementById('employeeSelect').value = '';
+            document.getElementById('requestNotes').value = '';
+            document.getElementById('technicalSpecs').value = '';
+            
+            // إعادة تعيين جدول البنود (إبقاء صف واحد فقط)
+            const itemsTableBody = document.getElementById('itemsTableBody');
+            itemsTableBody.innerHTML = `
+                <tr>
+                    <td><input type="text" class="item-name" placeholder="أدخل اسم الصنف" required></td>
+                    <td><input type="text" class="customer-code" placeholder="اختياري"></td>
+                    <td><input type="text" class="part-no" placeholder="اختياري"></td>
+                    <td><input type="number" class="item-quantity" value="1" min="1"></td>
+                    <td>
+                        <select class="item-unit">
+                            <option value="piece">قطعة</option>
+                            <option value="set">طقم</option>
+                            <option value="box">علبة</option>
+                            <option value="meter">متر</option>
+                            <option value="kg">كجم</option>
+                        </select>
+                    </td>
+                    <td>
+                        <button class="action-btn delete" onclick="removeItemRow(this)">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+            
+            // إعادة تعيين البنود المضافة
+            document.getElementById('addedItemsContainer').innerHTML = 'لم يتم إضافة بنود بعد';
+            document.getElementById('addedItemsContainer').className = 'added-items empty';
+        }
+
+        // البحث المتقدم في الطلبات
+        function advancedSearch() {
+            const searchTerm = document.getElementById('searchRequests').value.toLowerCase().trim();
+            const tableBody = document.getElementById('pricingRequestsTableBody');
+            const rows = tableBody.getElementsByTagName('tr');
+            
+            for (let row of rows) {
+                const requestId = row.cells[0].textContent.trim();
+                const request = pricingRequestsData.find(r => r.id === requestId);
+                let found = false;
+                
+                if (request) {
+                    // البحث في الحقول الأساسية
+                    if (request.id.toLowerCase().includes(searchTerm) ||
+                        request.client.toLowerCase().includes(searchTerm) ||
+                        request.requestDate.toLowerCase().includes(searchTerm) ||
+                        (request.customerReference && request.customerReference.toLowerCase().includes(searchTerm)) ||
+                        (request.employee && request.employee.toLowerCase().includes(searchTerm)) ||
+                        (request.notes && request.notes.toLowerCase().includes(searchTerm))) {
+                        found = true;
+                    }
+                    
+                    // البحث في البنود
+                    if (!found && request.items) {
+                        for (let item of request.items) {
+                            if ((item.name && item.name.toLowerCase().includes(searchTerm)) ||
+                                (item.customerCode && item.customerCode.toLowerCase().includes(searchTerm)) ||
+                                (item.partNo && item.partNo.toLowerCase().includes(searchTerm))) {
+                                found = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+                
+                row.style.display = found ? '' : 'none';
+            }
+        }
+
+        // عرض الطلب (محدث)
+        function viewRequest(requestId) {
+            const request = pricingRequestsData.find(r => r.id === requestId);
+            if (request) {
+                let itemsText = '';
+                if (request.items && request.items.length > 0) {
+                    itemsText = '\n\nالبنود:';
+                    request.items.forEach(item => {
+                        itemsText += `\n- ${item.name} (كود العميل: ${item.customerCode || 'لا يوجد'}, Part No: ${item.partNo || 'لا يوجد'}, الكمية: ${item.quantity})`;
+                    });
+                }
+                
+                alert(`تفاصيل طلب التسعير\n\n` +
+                      `رقم الطلب: ${request.id}\n` +
+                      `العميل: ${request.client}\n` +
+                      `مرجع العميل: ${request.customerReference || 'لا يوجد'}\n` +
+                      `الموظف المسؤول: ${request.employee || 'غير محدد'}\n` +
+                      `تاريخ الطلب: ${request.requestDate}\n` +
+                      `تاريخ التسليم: ${request.deliveryDate}\n` +
+                      `الكمية: ${request.quantity}\n` +
+                      `الأولوية: ${getPriorityText(request.priority)}\n` +
+                      `الحالة: ${getStatusText(request.status)}\n` +
+                      `ملاحظات: ${request.notes || 'لا يوجد'}` +
+                      itemsText);
+            }
+        }
+
+        // تعديل الطلب (محدث)
+        function editRequest(requestId) {
+            const request = pricingRequestsData.find(r => r.id === requestId);
+            if (request) {
+                openNewRequestModal();
+                
+                // تعبئة الحقول الأساسية
+                document.getElementById('requestNumber').value = request.id;
+                document.getElementById('customerReference').value = request.customerReference || '';
+                document.getElementById('requestNotes').value = request.notes || '';
+                
+                // تعيين العميل
+                const customerSelect = document.getElementById('customerSelect');
+                for (let i = 0; i < customerSelect.options.length; i++) {
+                    if (customerSelect.options[i].text === request.client) {
+                        customerSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+                
+                // تعيين الموظف المسؤول
+                if (request.employee) {
+                    const employeeSelect = document.getElementById('employeeSelect');
+                    for (let i = 0; i < employeeSelect.options.length; i++) {
+                        if (employeeSelect.options[i].text === request.employee) {
+                            employeeSelect.selectedIndex = i;
+                            break;
+                        }
+                    }
+                }
+                
+                // تعيين الحالة
+                document.getElementById('requestStatusInput').value = request.status;
+                
+                // تعيين الأولوية
+                document.getElementById('priorityLevel').value = request.priority;
+                
+                // تعبئة البنود
+                const itemsTableBody = document.getElementById('itemsTableBody');
+                itemsTableBody.innerHTML = '';
+                
+                if (request.items && request.items.length > 0) {
+                    request.items.forEach(item => {
+                        const newRow = document.createElement('tr');
+                        newRow.innerHTML = `
+                            <td><input type="text" class="item-name" value="${item.name}" required></td>
+                            <td><input type="text" class="customer-code" value="${item.customerCode || ''}"></td>
+                            <td><input type="text" class="part-no" value="${item.partNo || ''}"></td>
+                            <td><input type="number" class="item-quantity" value="${item.quantity}" min="1"></td>
+                            <td>
+                                <select class="item-unit">
+                                    <option value="piece" ${item.unit === 'piece' ? 'selected' : ''}>قطعة</option>
+                                    <option value="set" ${item.unit === 'set' ? 'selected' : ''}>طقم</option>
+                                    <option value="box" ${item.unit === 'box' ? 'selected' : ''}>علبة</option>
+                                    <option value="meter" ${item.unit === 'meter' ? 'selected' : ''}>متر</option>
+                                    <option value="kg" ${item.unit === 'kg' ? 'selected' : ''}>كجم</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button class="action-btn delete" onclick="removeItemRow(this)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        `;
+                        itemsTableBody.appendChild(newRow);
+                    });
+                } else {
+                    // إضافة صف فارغ إذا لم يكن هناك بنود
+                    addItemRow();
+                }
+                
+                showNotification(`فتح تعديل الطلب ${requestId}`, 'info');
+            }
+        }
+
+        // حذف الطلب
+        function deleteRequest(requestId) {
+            if (confirm(`هل أنت متأكد من حذف طلب التسعير ${requestId}؟`)) {
+                const index = pricingRequestsData.findIndex(r => r.id === requestId);
+                if (index !== -1) {
+                    pricingRequestsData.splice(index, 1);
+                    saveToStorage();
+                    loadPricingRequestsTable();
+                    updateTotalRequests();
+                    showNotification(`تم حذف طلب التسعير ${requestId}`, 'success');
+                }
+            }
+        }
+
+        // الحصول على نص الحالة
+        function getStatusText(status) {
+            switch(status) {
+                case 'draft': return 'مسودة';
+                case 'pending': return 'قيد التسعير';
+                case 'quoted': return 'تم التسعير';
+                case 'cancelled': return 'ملغى';
+                default: return status;
+            }
+        }
+        
+        // الحصول على نص الأولوية
+        function getPriorityText(priority) {
+            switch(priority) {
+                case 'high': return 'عالي';
+                case 'medium': return 'متوسط';
+                case 'low': return 'منخفض';
+                default: return priority;
+            }
+        }
+
+        // عرض الإشعارات
+        function showNotification(message, type) {
+            const notification = document.getElementById('notificationToast');
+            const messageElement = document.getElementById('notificationMessage');
+            
+            notification.className = `notification-toast ${type}`;
+            messageElement.textContent = message;
+            notification.style.display = 'flex';
+            
+            // تحديث الأيقونة حسب النوع
+            const icon = notification.querySelector('i');
+            icon.className = type === 'success' ? 'fas fa-check-circle' :
+                            type === 'error' ? 'fas fa-exclamation-circle' :
+                            type === 'warning' ? 'fas fa-exclamation-triangle' : 'fas fa-info-circle';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // تسجيل الخروج
+        function logout() {
+            localStorage.removeItem('loggedIn');
+            localStorage.removeItem('username');
+            window.location.href = "LOGIN.HTML";
+        }
+    </script>
+</body>
+</html>
